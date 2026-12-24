@@ -556,41 +556,39 @@ body { background: var(--bg); font-family: var(--sans); }
   <div class="ptr" id="ptr" aria-hidden="true">↓ 당겨서 새로고침</div>
   <header class="masthead">
     <h1>나의 시장일보</h1>
-    <p class="issue">12월 25일 금요일<br>부동산 판 · 19:00</p>
+    <p class="issue">12월 25일 금요일<br>마감·예고 판 · 21:00</p>
   </header>
   <div class="status-row"><p id="app-status" class="app-status" aria-live="polite"></p><button type="button" class="refresh-btn" id="refresh-btn" aria-label="새로고침">↻ 새로고침</button></div>
-  <main>
+<p class="note">휴장일 간이판 · 오늘은 시세만 전합니다.</p>  <main>
   <section id="pane-market" class="pane" role="tabpanel" aria-labelledby="nav-market">
     <section class="card hero" aria-label="오늘 한눈에">
-<h2 class="hero-h">주담대 4.98%, 관심지역 주간 거래 31건</h2>      <ul class="board" aria-label="시세 숫자판" id="live-board">
-        <li data-key="mortgage_rate">
-<div class="cell">          <span class="label">주담대 금리</span>
-          <span class="value">4.98%</span>
-</div>        </li>
-        <li data-key="base_rate">
-<div class="cell">          <span class="label">기준금리</span>
-          <span class="value">3.25%</span>
-</div>        </li>
-        <li data-key="re_week_count">
-<div class="cell">          <span class="label">관심지역 거래</span>
-          <span class="value">31건</span>
+      <ul class="board" aria-label="시세 숫자판" id="live-board">
+        <li data-key="kospi" class="has-chart">
+<button type="button" class="cell" data-chart="kospi" aria-label="코스피 차트 보기">          <span class="label">코스피</span>
+          <span class="value">5,223.44</span>
+<span class="change up">▲ 0.97%</span></button>        </li>
+        <li data-key="kosdaq" class="has-chart">
+<button type="button" class="cell" data-chart="kosdaq" aria-label="코스닥 차트 보기">          <span class="label">코스닥</span>
+          <span class="value">740.53</span>
+<span class="change down">▼ 0.50%</span></button>        </li>
+        <li data-key="usdkrw" class="has-chart">
+<button type="button" class="cell" data-chart="usdkrw" aria-label="원/달러 차트 보기">          <span class="label">원/달러</span>
+          <span class="value">1,332.97</span>
+<span class="change down">▼ 0.25%</span></button>        </li>
+        <li data-key="foreign_flow">
+<div class="cell">          <span class="label">외국인 순매수</span>
+          <span class="value">-3,987억원</span>
 </div>        </li>
         <li data-key="samsung" class="has-chart">
 <button type="button" class="cell" data-chart="samsung" aria-label="삼성전자 차트 보기">          <span class="label">삼성전자</span>
           <span class="value">180,800원</span>
-<span class="change up">▲ 1.06%</span></button>        </li>
+<span class="change up">▲ 1.06%</span><span class="after up">시간외 183,900<br>▲ 1.71%</span></button>        </li>
         <li data-key="hynix" class="has-chart">
 <button type="button" class="cell" data-chart="hynix" aria-label="SK하이닉스 차트 보기">          <span class="label">SK하이닉스</span>
           <span class="value">1,177,000원</span>
-<span class="change down">▼ 0.42%</span></button>        </li>
+<span class="change down">▼ 0.42%</span><span class="after down">시간외 1,175,000<br>▼ 0.17%</span></button>        </li>
       </ul>
 <p class="hint" id="board-status" aria-live="polite"></p><p class="hint">숫자를 누르면 아래 차트가 그 종목으로 바뀝니다.</p>    </section>
-    <section class="card" aria-labelledby="ai-h">
-      <h2 class="card-h" id="ai-h">Claude 코멘트</h2>
-      <ul class="ai-list"><li>주담대 금리 <strong>4.98%</strong>로 기준금리 <strong>3.25%</strong>보다 <strong>1.73%p</strong> 높음. 차입 비용 점검 필요</li><li>관심지역 주간 거래 <strong>31건</strong>. 비교치가 없어 증감 판단은 유보</li><li>최근 거래 사례 중 60㎡는 <strong>7.4억</strong>~<strong>9.27억원</strong>. 단지별 가격차 확인됨</li><li>성복동 126㎡ <strong>10억원</strong>, 반송동 174㎡ <strong>9.15억원</strong> 거래. 면적 외 입지·단지 차이도 볼 대목</li><li>인천 검단 왕길동 620가구 견본주택 24일 개관. 연말 분양시장 공략 나선 모습</li></ul>
-<h3 class="card-h" style="margin-top:14px">지켜볼 것</h3>
-      <ul class="ai-list"><li>검단 서해그랑블 라비에 분양 일정과 청약 반응</li><li>주담대 금리의 5%선 진입 여부</li><li>관심지역 거래량 31건에서의 변화 흐름</li></ul>      <p class="src">AI 요약 · 이 판에서 모은 숫자와 기사만 근거로 썼어요.</p>
-    </section>
     <figure class="lwc-fig card" id="candle-fig">
       <figcaption>시세 <span class="muted" id="candle-unit">일봉 · 20일(진한 선)·60일(회색) 이동평균</span></figcaption>
       <div class="tabs chips period" role="group" aria-label="봉 단위 선택">
@@ -600,16 +598,29 @@ body { background: var(--bg); font-family: var(--sans); }
 <button type="button" data-tab="candles" data-key="kospi" aria-pressed="true">코스피</button><button type="button" data-tab="candles" data-key="kosdaq" aria-pressed="false">코스닥</button><button type="button" data-tab="candles" data-key="nasdaq" aria-pressed="false">나스닥</button><button type="button" data-tab="candles" data-key="sp500" aria-pressed="false">S&amp;P500</button><button type="button" data-tab="candles" data-key="samsung" aria-pressed="false">삼성전자</button><button type="button" data-tab="candles" data-key="hynix" aria-pressed="false">SK하이닉스</button><button type="button" data-tab="candles" data-key="usdkrw" aria-pressed="false">원/달러</button>      </div>
       <div class="lwc" data-kind="candles"><div class="legend" aria-live="off"></div><div class="plot"></div></div>
     </figure>
-    <section class="card">
-    <h2 class="card-h">주요 기사</h2>
-    <ul class="stories compact">
-      <li class="story">
-        <a class="headline" href="https://biz.heraldcorp.com/article/10979931" rel="noopener" target="_blank">서해종합건설, ‘검단 서해그랑블 라비에’ 견본주택 24일 개관…620가구 분양</a>
-<ul class="points"><li>서해종합건설이 인천 검단지역에 620가구 규모의 아파트를 공급하며 연말 분양시장 공략에 나섬</li></ul>        <p class="meta">헤럴드경제 · 01:07</p>
-      </li>
-    </ul>
-    <p class="more"><button type="button" class="link" data-goto="news">기사 전체 보기 →</button></p>
-    </section>
+    <article class="edition brief card">
+      <p class="stamp">마감·예고 판 · 21:00 · 휴장일 간이판</p>
+<h4>매매 동향 <span class="muted">순매수 · 억원</span></h4>
+<table class="flows">
+  <thead><tr><th scope="col"></th><th scope="col" class="num">코스피</th><th scope="col" class="num">코스닥</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">개인</th><td class="num down"><strong>▼ 12,012</strong></td><td class="num up"><strong>▲ 461</strong></td></tr>
+  <tr><th scope="row">기관</th><td class="num up"><strong>▲ 15,564</strong></td><td class="num down"><strong>▼ 485</strong></td></tr>
+  <tr><th scope="row">외국인</th><td class="num down"><strong>▼ 3,987</strong></td><td class="num up"><strong>▲ 401</strong></td></tr>
+  </tbody>
+</table>
+<h4>선물</h4>
+<ul class="facts">
+  <li><span>S&amp;P500 선물</span><span class="figure"><strong>7,487.25</strong> <span class="up">▲ 0.61%</span></span></li>
+  <li><span>나스닥100 선물</span><span class="figure"><strong>28,264.75</strong> <span class="up">▲ 0.43%</span></span></li>
+  <li><span>다우 선물</span><span class="figure"><strong>50,857.00</strong> <span class="up">▲ 0.74%</span></span></li>
+</ul>
+<p class="empty-note">미국 선물은 오늘 밤 분위기를 보여줘요</p>      <h4>주요 종목</h4>
+      <ul class="facts">
+<li><span>고려아연</span><span class="figure up">▲ 9.18%</span></li><li><span>두산에너빌리티</span><span class="figure up">▲ 7.71%</span></li><li><span>메리츠금융지주</span><span class="figure up">▲ 4.48%</span></li><li><span>한국전력</span><span class="figure up">▲ 3.43%</span></li><li><span>기아</span><span class="figure up">▲ 2.71%</span></li>      </ul>
+      <h4>오늘 밤 일정</h4>
+      <p class="empty-note">예정된 주요 일정 없음</p>
+    </article>
   </section>
 
   <section id="pane-news" class="pane" role="tabpanel" aria-labelledby="nav-news" hidden>
@@ -1048,7 +1059,7 @@ body { background: var(--bg); font-family: var(--sans); }
 <script>
 (function () {
   var ROOT = "";
-  var STAMP = "2026-12-25T19:00:00+09:00";
+  var STAMP = "2026-12-25T21:00:00+09:00";
   var IS_INDEX = true;
   var CHECK_MS = 5 * 60 * 1000;
   var status = document.getElementById("app-status");
