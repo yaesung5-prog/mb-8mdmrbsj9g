@@ -556,41 +556,39 @@ body { background: var(--bg); font-family: var(--sans); }
   <div class="ptr" id="ptr" aria-hidden="true">↓ 당겨서 새로고침</div>
   <header class="masthead">
     <h1>나의 시장일보</h1>
-    <p class="issue">1월 1일 금요일<br>부동산 판 · 19:00</p>
+    <p class="issue">1월 1일 금요일<br>마감·예고 판 · 21:00</p>
   </header>
   <div class="status-row"><p id="app-status" class="app-status" aria-live="polite"></p><button type="button" class="refresh-btn" id="refresh-btn" aria-label="새로고침">↻ 새로고침</button></div>
-  <main>
+<p class="note">휴장일 간이판 · 오늘은 시세만 전합니다.</p>  <main>
   <section id="pane-market" class="pane" role="tabpanel" aria-labelledby="nav-market">
     <section class="card hero" aria-label="오늘 한눈에">
-<h2 class="hero-h">주담대 4.96%·기준금리 3.25%…전세 불안 부각</h2>      <ul class="board" aria-label="시세 숫자판" id="live-board">
-        <li data-key="mortgage_rate">
-<div class="cell">          <span class="label">주담대 금리</span>
-          <span class="value">4.96%</span>
-</div>        </li>
-        <li data-key="base_rate">
-<div class="cell">          <span class="label">기준금리</span>
-          <span class="value">3.25%</span>
-</div>        </li>
-        <li data-key="re_week_count">
-<div class="cell">          <span class="label">관심지역 거래</span>
-          <span class="value">19건</span>
+      <ul class="board" aria-label="시세 숫자판" id="live-board">
+        <li data-key="kospi" class="has-chart">
+<button type="button" class="cell" data-chart="kospi" aria-label="코스피 차트 보기">          <span class="label">코스피</span>
+          <span class="value">5,177.80</span>
+<span class="change down">▼ 1.16%</span></button>        </li>
+        <li data-key="kosdaq" class="has-chart">
+<button type="button" class="cell" data-chart="kosdaq" aria-label="코스닥 차트 보기">          <span class="label">코스닥</span>
+          <span class="value">779.11</span>
+<span class="change up">▲ 2.27%</span></button>        </li>
+        <li data-key="usdkrw" class="has-chart">
+<button type="button" class="cell" data-chart="usdkrw" aria-label="원/달러 차트 보기">          <span class="label">원/달러</span>
+          <span class="value">1,330.31</span>
+<span class="change down">▼ 0.02%</span></button>        </li>
+        <li data-key="foreign_flow">
+<div class="cell">          <span class="label">외국인 순매수</span>
+          <span class="value">-2,431억원</span>
 </div>        </li>
         <li data-key="samsung" class="has-chart">
 <button type="button" class="cell" data-chart="samsung" aria-label="삼성전자 차트 보기">          <span class="label">삼성전자</span>
           <span class="value">176,100원</span>
-<span class="change down">▼ 2.76%</span></button>        </li>
+<span class="change down">▼ 2.76%</span><span class="after up">시간외 176,500<br>▲ 0.23%</span></button>        </li>
         <li data-key="hynix" class="has-chart">
 <button type="button" class="cell" data-chart="hynix" aria-label="SK하이닉스 차트 보기">          <span class="label">SK하이닉스</span>
           <span class="value">1,124,000원</span>
-<span class="change down">▼ 2.85%</span></button>        </li>
+<span class="change down">▼ 2.85%</span><span class="after up">시간외 1,129,000<br>▲ 0.44%</span></button>        </li>
       </ul>
 <p class="hint" id="board-status" aria-live="polite"></p><p class="hint">숫자를 누르면 아래 차트가 그 종목으로 바뀝니다.</p>    </section>
-    <section class="card" aria-labelledby="ai-h">
-      <h2 class="card-h" id="ai-h">Claude 코멘트</h2>
-      <ul class="ai-list"><li>주담대 금리 <strong>4.96%</strong>, 기준금리 <strong>3.25%</strong>보다 <strong>1.71%p</strong> 높아 차입자 이자 부담 점검 필요</li><li>관심지역 주간 거래 <strong>19건</strong>. 비교 수치가 없어 증감 판단은 유보</li><li>12/28~30 거래 사례 <strong>8건</strong>은 <strong>7.14억</strong>~<strong>9.65억원</strong>. 면적·단지가 달라 시세 흐름 단정은 어려움</li><li>서울 전세, 매물 회복 강조에도 <strong>5억원</strong>으로 구하기는 더 어려워졌다는 보도. 가격대별 확인 필요</li><li>美 30년 주담대 금리 <strong>7.25%</strong>로 전년比 <strong>1.1%p</strong> 상승 보도. 대외 금리 부담 요인으로 관찰</li></ul>
-<h3 class="card-h" style="margin-top:14px">지켜볼 것</h3>
-      <ul class="ai-list"><li>서울시 전월세 대책 이행: 청년·신혼 주택 1.2만호 공급</li><li>전셋값 상승과 계약 만료 물량에 따른 전세 수급 변화</li><li>국내 주담대 금리 4.96%의 추가 변동 여부</li></ul>      <p class="src">AI 요약 · 이 판에서 모은 숫자와 기사만 근거로 썼어요.</p>
-    </section>
     <section class="card today" aria-labelledby="today-h">
       <h2 class="card-h" id="today-h">오늘 일정 <span class="muted">한국 시간 · 내일 아침 7시까지</span></h2>
       <ul class="agenda" id="agenda">
@@ -605,24 +603,29 @@ body { background: var(--bg); font-family: var(--sans); }
 <button type="button" data-tab="candles" data-key="kospi" aria-pressed="true">코스피</button><button type="button" data-tab="candles" data-key="kosdaq" aria-pressed="false">코스닥</button><button type="button" data-tab="candles" data-key="nasdaq" aria-pressed="false">나스닥</button><button type="button" data-tab="candles" data-key="sp500" aria-pressed="false">S&amp;P500</button><button type="button" data-tab="candles" data-key="samsung" aria-pressed="false">삼성전자</button><button type="button" data-tab="candles" data-key="hynix" aria-pressed="false">SK하이닉스</button><button type="button" data-tab="candles" data-key="usdkrw" aria-pressed="false">원/달러</button>      </div>
       <div class="lwc" data-kind="candles"><div class="legend" aria-live="off"></div><div class="plot"></div></div>
     </figure>
-    <section class="card">
-    <h2 class="card-h">주요 기사</h2>
-    <ul class="stories compact">
-      <li class="story">
-        <a class="headline" href="https://www.mt.co.kr/society/2027/01/01/2027010100564539431" rel="noopener" target="_blank">[인사] 국세청</a>
-<ul class="points"><li>◆전보 ◇부이사관 ▷성동세무서장 신재봉 ▷인천지방국세청 조사1국장 김준우 ▷대전지방국세청 조사1국장 김범구 ▷부산지방국세청 납세자보호담당관…</li></ul>        <p class="meta">머니투데이 · 01:08</p>
-      </li>
-      <li class="story">
-        <a class="headline" href="https://biz.heraldcorp.com/article/10985705" rel="noopener" target="_blank">“전셋값 계속 오르는데 내년 6.5만 계약 만료”…서울시, 전세난 대응 총력 [부동산360]</a>
-<ul class="points"><li>서울시가 2027년 전월세 시장 안정을 위해 청년·신혼부부를 위한 부담 가능한 주택을 <strong>1만</strong>2000호 공급하고, 무주택 임차인 <strong>8만</strong><strong>6000명</strong>에…</li></ul>        <p class="meta">헤럴드경제 · 03:21</p>
-      </li>
-      <li class="story">
-        <a class="headline" href="https://biz.heraldcorp.com/article/10985358" rel="noopener" target="_blank">전셋집 50% 늘었는데 5억으로 서울 전세 구하기 더 어려워졌다 [부동산360]</a>
-<ul class="points"><li>정부가 서울 아파트 전세 매물이 회복세를 보이고 있다고 잇따라 강조하고 있지만 전체 계약 감소분의 절반 이상이 보증금 <strong>5억원</strong> 미만 구간에…</li></ul>        <p class="meta">헤럴드경제 · 01:30</p>
-      </li>
-    </ul>
-    <p class="more"><button type="button" class="link" data-goto="news">기사 전체 보기 →</button></p>
-    </section>
+    <article class="edition brief card">
+      <p class="stamp">마감·예고 판 · 21:00 · 휴장일 간이판</p>
+<h4>매매 동향 <span class="muted">순매수 · 억원</span></h4>
+<table class="flows">
+  <thead><tr><th scope="col"></th><th scope="col" class="num">코스피</th><th scope="col" class="num">코스닥</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">개인</th><td class="num up"><strong>▲ 11,490</strong></td><td class="num down"><strong>▼ 2,340</strong></td></tr>
+  <tr><th scope="row">기관</th><td class="num down"><strong>▼ 9,284</strong></td><td class="num up"><strong>▲ 2,262</strong></td></tr>
+  <tr><th scope="row">외국인</th><td class="num down"><strong>▼ 2,431</strong></td><td class="num up"><strong>▲ 669</strong></td></tr>
+  </tbody>
+</table>
+<h4>선물</h4>
+<ul class="facts">
+  <li><span>S&amp;P500 선물</span><span class="figure"><strong>7,285.00</strong> <span class="down">▼ 1.44%</span></span></li>
+  <li><span>나스닥100 선물</span><span class="figure"><strong>27,329.75</strong> <span class="down">▼ 1.76%</span></span></li>
+  <li><span>다우 선물</span><span class="figure"><strong>49,623.00</strong> <span class="down">▼ 1.38%</span></span></li>
+</ul>
+<p class="empty-note">미국 선물은 오늘 밤 분위기를 보여줘요</p>      <h4>주요 종목</h4>
+      <ul class="facts">
+<li><span>삼성바이오로직스</span><span class="figure up">▲ 8.45%</span></li><li><span>셀트리온</span><span class="figure up">▲ 3.56%</span></li><li><span>삼성물산</span><span class="figure down">▼ 3.55%</span></li><li><span>POSCO홀딩스</span><span class="figure up">▲ 3.54%</span></li><li><span>LG에너지솔루션</span><span class="figure up">▲ 3.53%</span></li>      </ul>
+      <h4>오늘 밤 일정</h4>
+      <p class="empty-note">예정된 주요 일정 없음</p>
+    </article>
   </section>
 
   <section id="pane-news" class="pane" role="tabpanel" aria-labelledby="nav-news" hidden>
@@ -1101,7 +1104,7 @@ body { background: var(--bg); font-family: var(--sans); }
 <script>
 (function () {
   var ROOT = "";
-  var STAMP = "2027-01-01T19:00:00+09:00";
+  var STAMP = "2027-01-01T21:00:00+09:00";
   var IS_INDEX = true;
   var CHECK_MS = 5 * 60 * 1000;
   var status = document.getElementById("app-status");
